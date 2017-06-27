@@ -63,3 +63,23 @@ $
 进入容器后，我们可以在 Shell 下操作，执行任何所需的命令。这里，我们执行了 `cat /etc/os-release`，这是 Linux 常用的查看当前系统版本的命令，从返回的结果可以看到容器内是 `Ubuntu 14.04.5 LTS` 系统。
 
 最后我们通过 `exit` 退出了这个容器。
+
+## 列出镜像
+
+要想列出已经下载下来的镜像，可以使用 `docker images` 命令。
+
+```bash
+$ docker images
+REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
+redis                latest              5f515359c7f8        5 days ago          183 MB
+nginx                latest              05a60462f8ba        5 days ago          181 MB
+mongo                3.2                 fe9198c04d62        5 days ago          342 MB
+<none>               <none>              00285df0df87        5 days ago          342 MB
+ubuntu               16.04               f753707788c5        4 weeks ago         127 MB
+ubuntu               latest              f753707788c5        4 weeks ago         127 MB
+ubuntu               14.04               1e0c3dd64ccd        4 weeks ago         188 MB
+```
+
+列表包含了仓库名、标签、镜像 ID、创建时间以及所占用的空间。
+
+其中仓库名、标签在之前的基础概念章节已经介绍过了。**镜像 ID** 则是镜像的唯一标识，一个镜像可以对应多个**标签**。因此，在上面的例子中，我们可以看到 `ubuntu:16.04` 和 `ubuntu:latest` 拥有相同的 ID，因为它们对应的是同一个镜像。
