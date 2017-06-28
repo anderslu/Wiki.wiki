@@ -61,7 +61,7 @@ RUN buildDeps='gcc libc6-dev make' \
 
 ### docker build
 
-> 镜像构建
+> 镜像构建  
 `docker build` 命令进行镜像构建。其格式为：
 
 ```bash
