@@ -96,3 +96,19 @@ docker run --name web2 -d -p 81:80 nginx:v3
 ```
 
 这里我们命名为新的服务为 `web2`，并且映射到 `81` 端口。如果是 Docker for Mac/Windows 或 Linux 桌面的话，我们就可以直接访问 <http://localhost:81> 看到结果，其内容应该和之前修改后的 `webserver` 一样。
+
+### COPY  
+> 复制文件
+
+格式：
+
+* `COPY <源路径>... <目标路径>`
+* `COPY ["<源路径1>",... "<目标路径>"]`
+
+和 `RUN` 指令一样，也有两种格式，一种类似于命令行，一种类似于函数调用。
+
+`COPY` 指令将从构建上下文目录中 `<源路径>` 的文件/目录复制到新的一层的镜像内的 `<目标路径>` 位置。比如：
+
+```Dockerfile
+COPY package.json /usr/src/app/
+```
