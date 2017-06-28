@@ -85,6 +85,8 @@ Successfully built 44aa4490ce2c
 在这里我们指定了最终镜像的名称 `-t nginx:v3`，构建成功后，我们可以像之前运行 `nginx:v2` 那样来运行这个镜像，其结果会和 `nginx:v2` 一样。  
 从命令的输出结果中，我们可以清晰的看到镜像的构建过程。在 `Step 2` 中，如同我们之前所说的那样，`RUN` 指令启动了一个容器 `9cdc27646c7b`，执行了所要求的命令，并最后提交了这一层 `44aa4490ce2c`，随后删除了所用到的这个容器 `9cdc27646c7b`。
 
+> [其它-docker-build-的用法](https://github.com/yeasy/docker_practice/blob/master/image/build.md#其它-docker-build-的用法)
+
 ### docker run
 
 新的镜像定制好后，我们可以来运行这个镜像。
